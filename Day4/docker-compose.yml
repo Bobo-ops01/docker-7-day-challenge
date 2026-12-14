@@ -1,0 +1,13 @@
+services:
+  web:
+    image: httpd:latest
+    ports:
+      - "8081:80"
+    volumes:
+      - .:/usr/local/apache2/htdocs/
+
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: changeme123
+      MYSQL_DATABASE: mydb
