@@ -1,26 +1,35 @@
-import os
-
 from flask import Flask
 import mysql.connector
-from mysql.connector import Error
+import os
 
 app = Flask(__name__)
 
 
-@app.get("/")
-def index():
+@app.route("/")
+def home():
     try:
-        connection = mysql.connector.connect(
-            host=os.getenv("DB_HOST", "database"),
-            user=os.getenv("DB_USER", "root"),
-            password=os.getenv("DB_PASSWORD", "changeme123"),
-            database=os.getenv("DB_NAME", "mydb"),
-            connection_timeout=2,
+        conn = mysql.connector.connect(
+            host=os.environ.get("DB_HOST", "database"),
+            user=os.environ.get("DB_USER", "root"),
+            password=os.environ.get("DB_PASSWORD", "changeme123"),
+            database=os.environ.get("DB_NAME", "mydb"),
         )
-        connection.close()
-        return "Flask app is running and connected to MySQL."
-    except Error:
-        return "Database not ready yet", 503
+        cursor = conn.cursor()
+        cursor.execute("SELECT 'Connected to MySQL successfully!' AS message")
+        result = cursor.fetchone()
+        conn.close()
+        message = result[0]
+    except mysql.connector.Error:
+        message = "Database not ready yet"
+
+    return f"""
+    <html>
+    <body style="font-family:sans-serif; text-align:center; margin-top:80px; background:#eaf4fb;">
+        <h1>Python + Docker + MySQL</h1>
+        <p style="color:#2980b9; font-size:20px;">{message}</p>
+    </body>
+    </html>
+    """
 
 
 if __name__ == "__main__":
