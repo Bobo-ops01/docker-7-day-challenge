@@ -1,8 +1,15 @@
 # Docker 7-Day Challenge
 
-Day 1 of my 7-day Docker challenge: running my first containers, checking the environment, and cleaning up.
+My seven-day Docker learning challenge, with the commands, screenshots, and
+write-ups for each day.
 
-Full write-up on AWS Builder Center: <paste your blog link here>
+## Challenge progress
+
+- [Day 1: Docker basics](day-1/)
+- [Day 2: Dockerfiles](day-2/)
+- [Day 3: Docker volumes](day-3/)
+- [Day 4: Docker Compose](Day4/)
+- [Day 5: Flask and MySQL with Docker Compose](Day5/)
 
 ## Day 1
 
