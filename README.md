@@ -10,6 +10,7 @@ write-ups for each day.
 - [Day 3: Docker volumes](day-3/)
 - [Day 4: Docker Compose](Day4/)
 - [Day 5: Flask and MySQL with Docker Compose](Day5/)
+- [Day 6: Docker networking](day-6/)
 
 ## Day 1
 
