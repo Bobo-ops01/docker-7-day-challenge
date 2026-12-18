@@ -9,6 +9,17 @@ A Docker network is a virtual network managed by Docker. Containers attached
 to the same network can communicate, while containers on separate networks
 are isolated from one another by default.
 
+```mermaid
+flowchart LR
+    Browser[Browser] -->|Host port 5000| App[Flask app]
+    App -->|database:3306| Database[(MySQL)]
+
+    subgraph Day5Network[day5_default]
+        App
+        Database
+    end
+```
+
 ## Default networks
 
 Docker starts with three built-in networks:
@@ -110,6 +121,17 @@ separate service remains disconnected. A bridge network is not automatically
 an internet-isolated network; Docker reports `Internal` separately in network
 inspection.
 
+An internal network can be created with:
+
+```bash
+docker network create --internal app-internal
+```
+
+Containers can use internal networks to communicate with one another while
+blocking external network access. In a real three-tier application, a web
+container might connect to both a public-facing network and an internal
+network, while the database connects only to the internal network.
+
 ## Docker Compose networking
 
 The Day 5 stack was already running. I first tried `docker compose` from the
@@ -128,6 +150,17 @@ subnet was `172.19.0.0/16`, with gateway `172.19.0.1`; the app had
 MySQL using the service name `database`, not the database's current IP.
 Compose networking uses service-name DNS so the address can change without
 requiring an app configuration change.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Check |
+| --- | --- | --- |
+| `bad address` by container name | Container is on the default bridge or networks differ | Use `docker network inspect` to confirm shared networks |
+| Ping succeeds by IP but not name | Name resolution is unavailable on the default bridge | Attach both containers to one user-defined bridge |
+| Container cannot reach a service | Service is stopped or network attachment differs | Run `docker compose ps` and inspect the network |
+| `no configuration file provided` | Compose was run outside the directory containing `docker-compose.yml` | Run `cd` into `Day5/` or pass `-f` |
+| Container has an unexpected IP | IP addresses are assigned dynamically | Use the container or service name instead |
+| Container is attached to multiple networks | It was connected with `docker network connect` | Inspect and disconnect only the unwanted network |
 
 ## Answers in my own words
 
@@ -164,20 +197,23 @@ cd ~/docker-7-day-challenge/Day5
 docker compose down
 ```
 
-## Screenshots to add
+## Screenshots
 
-The screenshot files are not included in this branch yet. Capture and add
-them under `day-6/screenshots/` before embedding them in this write-up:
+The transcript records the commands and results, but the image files are not
+yet in this branch. Add them under `day-6/screenshots/` and embed them next
+to the matching section:
 
-- `01-network-ls.png`
-- `02-ping-ip.png`
-- `03-ping-name-fails.png`
-- `04-ping-name-custom.png`
-- `05-inspect.png`
-- `06-multi-network.png`
-- `07-isolation.png`
-- `08-compose-network.png`
-- `09-cleanup.png`
+| Filename | Evidence |
+| --- | --- |
+| `01-network-ls.png` | Built-in and project networks |
+| `02-ping-ip.png` | IP ping on the default bridge |
+| `03-ping-name-fails.png` | Name resolution failure on the default bridge |
+| `04-ping-name-custom.png` | Name resolution success on `my-custom-network` |
+| `05-inspect.png` | Subnet, gateway, containers, and IP addresses |
+| `06-multi-network.png` | `container3` attached to two networks, then one |
+| `07-isolation.png` | Ping failure across separate networks |
+| `08-compose-network.png` | Day 5 Compose services and network addresses |
+| `09-cleanup.png` | Standalone containers and networks removed |
 
 ## Takeaway
 
