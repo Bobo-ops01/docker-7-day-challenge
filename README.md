@@ -11,6 +11,7 @@ write-ups for each day.
 - [Day 4: Docker Compose](Day4/)
 - [Day 5: Flask and MySQL with Docker Compose](Day5/)
 - [Day 6: Docker networking](day-6/)
+- [Day 7: Publishing an image to Docker Hub](day-7/)
 
 ## Day 1
 
